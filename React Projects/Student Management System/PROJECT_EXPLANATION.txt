@@ -1,0 +1,230 @@
+================================================================================
+EDUPULSE — STUDENT MANAGEMENT SYSTEM (REACT JS)
+PROJECT EXPLANATION & DEMONSTRATION GUIDE
+================================================================================
+
+1. PROJECT OVERVIEW
+--------------------------------------------------------------------------------
+EduPulse is a responsive, frontend-only Student Management System built with
+React JS and Vite. It enables an administrator to manage student records,
+course offerings, and course enrollments through a structured multi-page web
+interface without any backend server or external database.
+
+All application data—including registered administrator accounts, the active
+login session, student records, and course records—is stored and persisted
+directly in the browser using LocalStorage.
+
+
+2. TECHNOLOGIES & PACKAGES USED
+--------------------------------------------------------------------------------
+- React 19 (Functional components and Hooks)
+- Vite 8 (Development server and production bundler)
+- React Router DOM (Client-side routing, nested layouts, dynamic params, and
+  protected/public route guards)
+- React Icons (Feather icon set via react-icons/fi)
+- Custom CSS (src/index.css with CSS custom properties and responsive media
+  queries for desktop, tablet, and mobile viewports)
+- Browser LocalStorage API (Client-side persistence across browser refreshes)
+
+
+3. PROJECT FOLDER STRUCTURE
+--------------------------------------------------------------------------------
+src/
+├── components/
+│   ├── common/
+│   │   ├── ConfirmModal.jsx     Reusable confirmation dialog (supports Escape)
+│   │   ├── EmptyState.jsx       Contextual empty-state card with CTA support
+│   │   ├── FormField.jsx        Label, required indicator, error & hint wrapper
+│   │   ├── Pagination.jsx       Page navigation bar and record range display
+│   │   ├── StatCard.jsx         Dashboard summary metric card
+│   │   ├── StatusBadge.jsx      Active / Inactive student status badge
+│   │   └── ToastContainer.jsx   Floating success/error/info notifications
+│   ├── courses/
+│   │   ├── CourseCard.jsx       Course summary card with enrolled count
+│   │   ├── CourseForm.jsx       Shared Add/Edit course form with validation
+│   │   └── DeleteCourseModal.jsx Course delete dialog handling enrolled students
+│   ├── layout/
+│   │   ├── Layout.jsx           App shell with Sidebar, Navbar, and Outlet
+│   │   ├── Navbar.jsx           Top header with page title & mobile menu button
+│   │   ├── ProtectedRoute.jsx   Blocks unauthenticated access to private pages
+│   │   ├── PublicRoute.jsx      Redirects logged-in users away from auth pages
+│   │   └── Sidebar.jsx          Responsive navigation drawer & Logout button
+│   └── students/
+│       ├── StudentForm.jsx      Shared Add/Edit student form with validation
+│       └── StudentTable.jsx     Responsive table of student records & actions
+├── context/
+│   ├── contexts.js              React Context instances (Auth, Data, Toast)
+│   ├── AuthContext.jsx          User registration, login, logout & session state
+│   ├── DataContext.jsx          Student and Course CRUD operations
+│   └── ToastContext.jsx         Notification queue & auto-dismiss management
+├── hooks/
+│   ├── useAuth.js               Custom hook consuming AuthContext
+│   ├── useData.js               Custom hook consuming DataContext
+│   ├── useLocalStorage.js       Generic hook syncing React state to LocalStorage
+│   └── useToast.js              Custom hook consuming ToastContext
+├── pages/
+│   ├── auth/
+│   │   ├── LoginPage.jsx        Administrator login page (/login)
+│   │   └── SignupPage.jsx       Administrator registration page (/signup)
+│   ├── courses/
+│   │   ├── AddCoursePage.jsx    Create course page (/courses/add)
+│   │   ├── CourseDetailsPage.jsx View course details & enrolled students (/courses/:id)
+│   │   ├── CourseListPage.jsx   Browse, search, sort & delete courses (/courses)
+│   │   └── EditCoursePage.jsx   Edit course page (/courses/edit/:id)
+│   ├── dashboard/
+│   │   └── DashboardPage.jsx    KPI summary & recent students (/dashboard)
+│   ├── students/
+│   │   ├── AddStudentPage.jsx   Add student page (/students/add)
+│   │   ├── EditStudentPage.jsx  Edit student page (/students/edit/:id)
+│   │   ├── StudentDetailsPage.jsx View full student profile (/students/:id)
+│   │   └── StudentListPage.jsx  Search, filter, sort & paginate (/students)
+│   └── NotFoundPage.jsx         404 fallback page
+├── utils/
+│   ├── formatters.js            Currency, date, initials & sequential ID helpers
+│   ├── seedData.js              Initial demo courses, students & admin account
+│   └── validation.js            Form validation functions for auth, students, courses
+├── App.jsx                      Root router and provider hierarchy
+├── index.css                    Design tokens, layout, components & responsive rules
+└── main.jsx                     Application entry point
+
+
+4. REACT CONCEPTS IMPLEMENTED
+--------------------------------------------------------------------------------
+a) Functional Components & Reusability
+   Every UI piece is built as a modular functional component receiving data and
+   callbacks through props. For example, StudentForm and CourseForm are reused
+   across both Add and Edit pages, and ConfirmModal, FormField, Pagination, and
+   EmptyState are shared across modules.
+
+b) Context API
+   Three dedicated contexts share global state without prop drilling:
+   - AuthContext: Manages registered users, current authenticated user, login,
+     signup, and logout.
+   - DataContext: Manages students and courses arrays and exposes CRUD methods
+     (addStudent, updateStudent, deleteStudent, addCourse, updateCourse,
+     deleteCourse, getStudentById, getCourseById, getStudentsByCourse).
+   - ToastContext: Manages toast alerts across all pages after CRUD or auth
+     actions.
+
+c) React Hooks
+   - useState: Manages form inputs, validation errors, search queries, filter
+     dropdowns, sort selection, pagination page numbers, modals, and mobile menu
+     state.
+   - useEffect: Synchronizes state to LocalStorage in useLocalStorage, focuses
+     inputs on Login/Signup mount, attaches Escape-key listeners in ConfirmModal,
+     and cleans up toast timers on unmount.
+   - useContext: Accessed cleanly via custom hooks (useAuth, useData, useToast).
+   - useRef: Focuses the first invalid form field on validation error in
+     StudentForm and CourseForm, focuses inputs on Login/Signup/Search reset,
+     and stores active toast timeout IDs in ToastContext.
+   - useMemo & useCallback: Memoizes filtered/sorted student and course lists,
+     course lookup maps, and context action functions.
+   - Custom Hook (useLocalStorage): Reads initial JSON data from LocalStorage on
+     mount and automatically writes updates whenever state changes.
+
+d) React Router DOM & Route Protection
+   - BrowserRouter wraps the application.
+   - ProtectedRoute checks isAuthenticated from useAuth(). Unauthenticated users
+     visiting /dashboard, /students/*, or /courses/* are redirected to /login.
+   - PublicRoute wraps /login and /signup so logged-in users cannot navigate
+     back to auth pages and are redirected to /dashboard.
+   - Layout renders Sidebar and Navbar around <Outlet /> for all protected pages.
+
+
+5. FUNCTIONAL MODULES EXPLAINED
+--------------------------------------------------------------------------------
+MODULE 1 — AUTHENTICATION (/login, /signup)
+- Separate Signup and Login pages with client-side field validation.
+- Signup checks full name, valid email format, minimum 6-character password,
+  matching confirm password, and prevents duplicate email registration.
+- Login verifies credentials against LocalStorage users and displays clear
+  validation or authentication error messages.
+- Includes a convenient "Auto-fill" button for the pre-seeded Demo Admin
+  account (admin@edupulse.edu / Password123).
+- Logout clears sms_current_user from LocalStorage and redirects to /login.
+
+MODULE 2 — DASHBOARD (/dashboard)
+- Displays four summary KPI cards:
+  1. Total Students
+  2. Total Courses
+  3. Active Students (with percentage of total)
+  4. Inactive Students (with percentage of total)
+- Shows the 5 most Recently Added Students with direct links to each profile.
+- Shows a Courses Overview card listing every course and its enrolled count.
+
+MODULE 3 — STUDENT MANAGEMENT (/students, /students/add, /students/:id, /students/edit/:id)
+- Student fields: Student ID (auto-suggested unique code like STU-1013),
+  Student Name, Email, Phone Number, Gender, Course, Joining Date, and Status
+  (Active / Inactive).
+- Supports creating, viewing full profile details, editing, and deleting
+  (with ConfirmModal confirmation).
+- Student List includes:
+  * Real-time search by Student Name or Student ID
+  * Filter by Course (including "Unassigned" if applicable)
+  * Filter by Status (All, Active, Inactive)
+  * Sorting alphabetically by Name (A -> Z, Z -> A) or by Newest Joining
+  * Pagination (6 records per page) with page numbers and Previous/Next buttons
+  * Empty states for both zero records and zero matching filter results.
+
+MODULE 4 — COURSE MANAGEMENT (/courses, /courses/add, /courses/:id, /courses/edit/:id)
+- Course fields: Course ID (auto-suggested unique code like CRS-106),
+  Course Name, Course Duration, Course Fee, and Course Description.
+- Supports creating, viewing all courses in a responsive grid, searching and
+  sorting courses, editing course details, and viewing all students enrolled in
+  a specific course (/courses/:id).
+- Safe Course Deletion (DeleteCourseModal):
+  When deleting a course that already has enrolled students, the modal displays
+  the exact number of enrolled students and allows the administrator to either
+  reassign those students to another existing course or mark them as
+  "Unassigned", preventing broken student references.
+
+
+6. LOCALSTORAGE DATA MODEL & INITIAL SEEDING
+--------------------------------------------------------------------------------
+On first load, src/utils/seedData.js populates LocalStorage once (tracked by
+the flag sms_initialized_v1) with 1 demo admin, 5 courses, and 12 students:
+- sms_users          Array of registered administrator accounts
+- sms_current_user   Currently logged-in user object (null when signed out)
+- sms_courses        Array of course objects
+- sms_students       Array of student objects
+- sms_initialized_v1 Flag preventing deleted records from re-seeding on refresh
+
+
+7. SHORT DEMONSTRATION WALKTHROUGH (PRESENTATION GUIDE)
+--------------------------------------------------------------------------------
+1. Authentication & Guards:
+   - Open /dashboard while logged out to show automatic redirect to /login.
+   - Show validation errors on empty submit, then create a new account on
+     /signup (or use Demo Admin Auto-fill on /login) and sign in.
+   - Try navigating to /login while signed in to show PublicRoute redirecting
+     back to /dashboard.
+2. Dashboard:
+   - Highlight the 4 summary cards (Total Students, Total Courses, Active,
+     Inactive), Recently Added Students, and Courses Overview.
+3. Student Management:
+   - Open /students and demonstrate searching by name, filtering by Course and
+     Status, sorting A -> Z / Z -> A, and navigating between pages.
+   - Add a new student on /students/add, view their profile on /students/:id,
+     edit their status on /students/edit/:id, and refresh the browser to prove
+     LocalStorage persistence.
+   - Delete a test student via the confirmation modal and show the toast alert.
+4. Course Management:
+   - Open /courses, view enrolled students on /courses/:id, add or edit a
+     course, and demonstrate deleting a course with enrolled students using the
+     reassignment/unassign selector.
+5. Responsiveness & Logout:
+   - Resize to a mobile width to show the collapsible sidebar drawer, then click
+     Logout to end the session.
+
+
+8. RUNNING THE PROJECT
+--------------------------------------------------------------------------------
+1. Install dependencies:
+   npm install
+2. Start development server:
+   npm run dev
+3. Run ESLint check:
+   npm run lint
+4. Build for production:
+   npm run build
+================================================================================

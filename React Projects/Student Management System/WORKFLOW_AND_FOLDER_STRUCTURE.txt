@@ -1,0 +1,233 @@
+================================================================================
+EDUPULSE — STUDENT MANAGEMENT SYSTEM
+APPLICATION WORKFLOW & FOLDER STRUCTURE EXPLAINED
+================================================================================
+
+1. ARE "context", "hooks", "pages", AND "auth" DEFAULT FOLDERS IN REACT?
+--------------------------------------------------------------------------------
+NO — React and Vite do NOT create `context`, `hooks`, `pages`, or `auth`
+folders by default.
+
+When you create a brand-new React + Vite project, Vite only creates a minimal
+starter structure:
+  public/
+  src/
+    assets/
+    App.jsx
+    App.css
+    index.css
+    main.jsx
+  index.html
+  package.json
+  vite.config.js
+
+React is unopinionated about how you organize files inside `src/`. However,
+real-world React applications group files by their role (separation of concerns)
+so the codebase stays clean, scalable, and easy to maintain—instead of putting
+everything inside `App.jsx`.
+
+Here is what each of those folders means in this project:
+
+- `context/` (Custom folder — Global State Providers)
+  Contains React Context files (`AuthContext.jsx`, `DataContext.jsx`,
+  `ToastContext.jsx`, and `contexts.js`). Context lets any component read or
+  update shared state (logged-in user, students, courses, toast alerts) without
+  passing props down manually through every parent component.
+
+- `hooks/` (Custom folder — Reusable Stateful Logic)
+  Contains custom React hooks (`useLocalStorage.js`, `useAuth.js`, `useData.js`,
+  `useToast.js`). Custom hooks always start with `use` and wrap built-in hooks
+  (`useState`, `useEffect`, `useContext`) into clean, reusable functions.
+
+- `pages/` (Custom folder — Full Screen / Route-Level Views)
+  Contains top-level page components mapped directly to URLs in `App.jsx`
+  (e.g., `/dashboard`, `/students`, `/courses`). Splitting `pages/` from
+  `components/` makes it obvious which files represent whole routes versus
+  smaller reusable UI pieces.
+
+- `pages/auth/` (Custom subfolder — Authentication Screens)
+  Groups the authentication-related pages (`LoginPage.jsx` and `SignupPage.jsx`)
+  together inside `pages/`, matching how `pages/students/`, `pages/courses/`,
+  and `pages/dashboard/` group their own screens.
+
+
+2. COMPLETE FOLDER STRUCTURE BREAKDOWN
+--------------------------------------------------------------------------------
+Student Management System/
+├── index.html                  HTML entry page loading /src/main.jsx & fonts
+├── package.json                Project scripts & dependencies (react-router-dom,
+│                               react-icons, react, vite, eslint)
+├── vite.config.js              Vite + React + React Compiler configuration
+├── eslint.config.js            ESLint rules for React Hooks & Fast Refresh
+├── README.md                   Project documentation & setup instructions
+├── PROJECT_EXPLANATION.txt     High-level project & presentation summary
+├── WORKFLOW_AND_FOLDER_STRUCTURE.txt  This file
+├── public/                     Static public assets served as-is
+└── src/
+    ├── main.jsx                Mounts <App /> into <div id="root">
+    ├── App.jsx                 Wraps providers & defines all URL routes
+    ├── index.css               Global design tokens, layout & component styles
+    ├── assets/                 Starter static image/SVG assets
+    │
+    ├── context/                Global state management (Context API)
+    │   ├── contexts.js         Creates AuthContext, DataContext, ToastContext
+    │   ├── AuthContext.jsx     Handles signup, login, logout & currentUser
+    │   ├── DataContext.jsx     Handles Student & Course CRUD + LocalStorage
+    │   └── ToastContext.jsx    Manages toast notification queue & timers
+    │
+    ├── hooks/                  Custom React hooks
+    │   ├── useLocalStorage.js  Reads/writes JSON state to window.localStorage
+    │   ├── useAuth.js          Shortcut hook for useContext(AuthContext)
+    │   ├── useData.js          Shortcut hook for useContext(DataContext)
+    │   └── useToast.js         Shortcut hook for useContext(ToastContext)
+    │
+    ├── utils/                  Pure helper functions & initial data (no JSX)
+    │   ├── seedData.js         LocalStorage keys, demo admin, initial 5 courses
+    │   │                       and 12 students seeded once on first visit
+    │   ├── validation.js       Validation logic for Signup, Login, Student,
+    │   │                       and Course forms
+    │   └── formatters.js       Currency ($1,499), date, initials & next ID
+    │                           generators (STU-1013, CRS-106)
+    │
+    ├── components/             Reusable UI building blocks
+    │   ├── common/             Generic UI reusable anywhere in the app
+    │   │   ├── ConfirmModal.jsx    Delete confirmation popup (Esc to close)
+    │   │   ├── EmptyState.jsx      Empty list / no search match message
+    │   │   ├── FormField.jsx       Label + required star + inline error text
+    │   │   ├── Pagination.jsx      Page numbers & Prev/Next controls
+    │   │   ├── StatCard.jsx        Dashboard KPI stat card
+    │   │   ├── StatusBadge.jsx     Active (green) / Inactive (amber) pill
+    │   │   └── ToastContainer.jsx  Renders active toast alerts top-right
+    │   │
+    │   ├── layout/             Application shell & route security
+    │   │   ├── ProtectedRoute.jsx  Redirects unauthenticated users to /login
+    │   │   ├── PublicRoute.jsx     Redirects logged-in users to /dashboard
+    │   │   ├── Layout.jsx          Sidebar + Navbar + <Outlet /> page area
+    │   │   ├── Sidebar.jsx         Left navigation menu + Logout button
+    │   │   └── Navbar.jsx          Top bar showing current page title & user
+    │   │
+    │   ├── students/           Student-specific reusable components
+    │   │   ├── StudentForm.jsx     Form shared by Add & Edit Student pages
+    │   │   └── StudentTable.jsx    Table showing students & View/Edit/Delete
+    │   │
+    │   └── courses/            Course-specific reusable components
+    │       ├── CourseForm.jsx      Form shared by Add & Edit Course pages
+    │       ├── CourseCard.jsx      Card showing course summary & actions
+    │       └── DeleteCourseModal.jsx Handles enrolled students on delete
+    │
+    └── pages/                  Route-level screen components
+        ├── auth/
+        │   ├── LoginPage.jsx       /login
+        │   └── SignupPage.jsx      /signup
+        ├── dashboard/
+        │   └── DashboardPage.jsx   /dashboard
+        ├── students/
+        │   ├── StudentListPage.jsx     /students
+        │   ├── AddStudentPage.jsx      /students/add
+        │   ├── StudentDetailsPage.jsx  /students/:id
+        │   └── EditStudentPage.jsx     /students/edit/:id
+        ├── courses/
+        │   ├── CourseListPage.jsx      /courses
+        │   ├── AddCoursePage.jsx       /courses/add
+        │   ├── CourseDetailsPage.jsx   /courses/:id
+        │   └── EditCoursePage.jsx      /courses/edit/:id
+        └── NotFoundPage.jsx            Catch-all 404 page (*)
+
+
+3. APPLICATION WORKFLOW (HOW EVERYTHING CONNECTS AT RUNTIME)
+--------------------------------------------------------------------------------
+
+STEP A — Startup & Provider Tree (main.jsx -> App.jsx)
+1. Browser loads `index.html`, which runs `src/main.jsx`.
+2. `main.jsx` imports `index.css` and renders `<App />`.
+3. `App.jsx` wraps the entire app in four layers (outer to inner):
+   BrowserRouter -> ToastProvider -> AuthProvider -> DataProvider
+   Because these providers sit at the top, every page and component can trigger
+   toast notifications, check login state, and read/modify students & courses.
+4. On initial load, `AuthContext.jsx` and `DataContext.jsx` call
+   `ensureSeedData()` from `src/utils/seedData.js`. If `sms_initialized_v1` is
+   not yet in `localStorage`, it writes the demo admin (`admin@edupulse.edu` /
+   `Password123`), 5 sample courses, and 12 sample students.
+
+STEP B — Routing & Authentication Flow
+1. Visiting `/` automatically redirects to `/dashboard`.
+2. `ProtectedRoute` wraps `/dashboard`, `/students/*`, and `/courses/*`:
+   - It reads `isAuthenticated` from `useAuth()`.
+   - If `false` (`sms_current_user` is null), it redirects to `/login` and
+     remembers the attempted URL in `location.state.from`.
+3. `PublicRoute` wraps `/login` and `/signup`:
+   - If `isAuthenticated` is `true`, it redirects straight to `/dashboard` so a
+     logged-in user cannot access `/login` or `/signup`.
+4. On `/signup` (`SignupPage.jsx`):
+   - User fills Name, Email, Password, Confirm Password.
+   - `validateSignup()` checks required fields, email format, password length
+     (>= 6), and matching passwords.
+   - `signup()` in `AuthContext` checks for duplicate email, appends the new
+     user to `sms_users` in LocalStorage, shows a success toast, and navigates
+     to `/login`.
+5. On `/login` (`LoginPage.jsx`):
+   - User enters email & password (or clicks "Auto-fill" for demo credentials).
+   - `validateLogin()` checks required fields.
+   - `login()` matches credentials against `sms_users`, saves the logged-in
+     user (without password) into `sms_current_user` in LocalStorage, shows a
+     welcome toast, and redirects to `/dashboard`.
+6. Clicking **Logout** in `Sidebar.jsx` calls `logout()`, sets
+   `sms_current_user` to `null` in LocalStorage, shows a signed-out toast, and
+   navigates to `/login`.
+
+STEP C — Dashboard Workflow (`/dashboard`)
+1. Once authenticated, `Layout.jsx` renders `Sidebar`, `Navbar`, and `<Outlet />`.
+2. `DashboardPage.jsx` reads `students` and `courses` from `useData()`.
+3. It computes Total Students, Total Courses, Active Students, Inactive
+   Students, the 5 most Recently Added Students, and student counts per course.
+
+STEP D — Student Management Workflow (`/students/*`)
+1. **List, Search, Filter, Sort & Pagination** (`StudentListPage.jsx`):
+   - Reads `students` and `courses` from `useData()`.
+   - Applies search (by name or Student ID), Course filter, Status filter, and
+     alphabetical sort (`A -> Z`, `Z -> A`, or `Newest Joining`) inside
+     `useMemo`.
+   - Slices the filtered array into pages of 6 items (`Pagination.jsx`) and
+     passes the current page to `StudentTable.jsx`.
+   - If no records exist or no records match filters, renders `EmptyState.jsx`.
+2. **Add Student** (`AddStudentPage.jsx` -> `StudentForm.jsx`):
+   - Generates next ID via `generateNextId('STU', students, 'studentId', 1001)`.
+   - On submit, `validateStudent()` checks all fields and uniqueness of
+     Student ID and Email. If invalid, `formRef` focuses the first invalid
+     input.
+   - If valid, `addStudent()` saves to state & `useLocalStorage` syncs
+     `sms_students` to LocalStorage, shows a success toast, and navigates to
+     `/students`.
+3. **View & Edit Student** (`StudentDetailsPage.jsx`, `EditStudentPage.jsx`):
+   - Reads `:id` from `useParams()` and looks up the student via
+     `getStudentById(id)`.
+   - `EditStudentPage.jsx` reuses `StudentForm` pre-filled with existing data
+     and saves changes via `updateStudent(id, values)`.
+4. **Delete Student**:
+   - Clicking Delete opens `ConfirmModal.jsx`. Confirming calls
+     `deleteStudent(id)`, updates LocalStorage, and displays a toast.
+
+STEP E — Course Management Workflow (`/courses/*`)
+1. **Course List** (`CourseListPage.jsx` -> `CourseCard.jsx`):
+   - Displays courses in a responsive grid with search and alphabetical/fee
+     sorting, plus enrolled student count per course.
+2. **Add & Edit Course** (`AddCoursePage.jsx`, `EditCoursePage.jsx` -> `CourseForm.jsx`):
+   - Validates unique Course ID, name, duration, numeric fee, and description.
+   - Persists updates to `sms_courses` in LocalStorage.
+3. **View Course & Enrolled Students** (`CourseDetailsPage.jsx`):
+   - Displays full course details and filters `students` via
+     `getStudentsByCourse(id)` to show every student enrolled in that course.
+4. **Safe Course Deletion** (`DeleteCourseModal.jsx` + `deleteCourse()`):
+   - Checks how many students are enrolled in the course being deleted.
+   - If 0 students are enrolled: shows a normal delete confirmation.
+   - If 1 or more students are enrolled: displays a selector letting the admin
+     either reassign those students to another course or mark them as
+     `Unassigned` (`courseId: ''`), updating both `sms_courses` and
+     `sms_students` atomically in `DataContext.jsx`.
+
+STEP F — Persistence Across Refresh
+- Because `useLocalStorage` writes every state change in `AuthContext` and
+  `DataContext` directly to `window.localStorage`, refreshing the browser keeps
+  the logged-in user signed in and preserves all added, edited, and deleted
+  students and courses.
+================================================================================
