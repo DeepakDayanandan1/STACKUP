@@ -1,6 +1,6 @@
 //Task 6: React Router
 
-import { BrowserRouter, Routes, Route, Link } from 'react-router-dom'
+/* import { BrowserRouter, Routes, Route, Link } from 'react-router-dom'
 import Home from './Task6/Home'
 import About from './Task6/About'
 import Contact from './Task6/Contact'
@@ -30,7 +30,7 @@ function App() {
   )
 }
 
-export default App;
+export default App; */
 
 
 //Task 7
@@ -83,3 +83,31 @@ function App() {
 }
 
 export default App */
+
+//Task 8: API Integration
+
+import { useEffect, useState } from 'react'
+import axios from 'axios'
+
+function App() { 
+  const [users, setUsers] = useState([])
+  useEffect(() => {
+    axios.get('https://jsonplaceholder.typicode.com/users')
+    .then(response => {
+      setUsers(response.data)
+    })
+    .catch(error => {
+      console.log(error)
+    })
+    }, [])
+  return (
+    <div>
+      <br /><h2>User List</h2><br />
+      {users.map(user => (
+       <p key={user.id}>{user.name}</p>
+      ))}
+    </div>
+  )
+}
+
+export default App;
