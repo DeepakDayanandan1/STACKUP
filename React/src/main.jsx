@@ -13,8 +13,9 @@ import StudentList from './components/StudentList.jsx'
 import ShowHideApp from './components/ShowHideApp.jsx'
 import Calculator from "./components/Calculator"; 
 import Counter from './components/Counter.jsx'
-import WelcomeMessage from './components/WelcomeMessage.jsx' */
-import App from './App.jsx'
+import WelcomeMessage from './components/WelcomeMessage.jsx' 
+import App from './App.jsx' */
+import Pagination from './components/Pagination.jsx'
 
 
 createRoot(document.getElementById('root')).render(
@@ -33,7 +34,8 @@ createRoot(document.getElementById('root')).render(
     <Calculator/> 
     <Footer /> 
     <Counter/>
-    <WelcomeMessage/> */}
-    <App/>
+    <WelcomeMessage/>
+    <App/> */}
+    <Pagination/>
   </StrictMode>,
 )
