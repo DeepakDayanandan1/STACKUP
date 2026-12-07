@@ -79,16 +79,16 @@ export default function Login() {
           </button>
         </form>
 
-        <div className="auth-divider">
+        {/* <div className="auth-divider">
           <span>or</span>
         </div>
 
         <button type="button" className="btn btn-outline btn-full" onClick={handleDemoLogin}>
           Continue as Demo Applicant
-        </button>
+        </button> */}
 
         <p className="auth-footer">
-          New to Jobify? <Link to="/register">Create a demo account</Link>
+          New to Jobify? <Link to="/register">Create an account</Link>
         </p>
       </div>
     </section>

@@ -223,11 +223,11 @@ export default function JobDetails() {
               </div>
 
               <div className="form-group">
-                <label htmlFor="app-portfolio">Resume *</label>
+                <label htmlFor="app-portfolio">Resume or Portfolio URL *</label>
                 <input
                   id="app-portfolio"
                   name="portfolioLink"
-                  type="file"
+                  type="url"
                   value={formData.portfolioLink}
                   onChange={handleChange}
                   placeholder="https://github.com/your-profile"
