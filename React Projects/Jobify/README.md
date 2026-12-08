@@ -60,9 +60,3 @@ npm install
 npm run dev
 ```
 
-### Production Build & Lint
-
-```bash
-npm run lint
-npm run build
-```
