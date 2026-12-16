@@ -1,0 +1,109 @@
+{
+  "info": {
+    "_postman_id": "bc67e9f9-5a0f-495f-a9d3-a460e4732275",
+    "name": "STACKUP Products API",
+    "description": "CRUD requests for the local Django products API. Run the seed_products management command before testing GET requests.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:8000"
+    },
+    {
+      "key": "productId",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "List products",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/products/"
+      }
+    },
+    {
+      "name": "Create product",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Product created', function () {",
+              "    pm.response.to.have.status(201);",
+              "    pm.collectionVariables.set('productId', pm.response.json().product.id);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Postman Sample Product\",\n  \"description\": \"Created from the Postman collection\",\n  \"category\": \"Testing\",\n  \"price\": \"19.99\",\n  \"stock\": 10\n}"
+        },
+        "url": "{{baseUrl}}/api/products/"
+      }
+    },
+    {
+      "name": "Get product",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/products/{{productId}}/"
+      }
+    },
+    {
+      "name": "Replace product (PUT)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Updated Postman Product\",\n  \"description\": \"Replaced from Postman\",\n  \"category\": \"Testing\",\n  \"price\": \"24.99\",\n  \"stock\": 8\n}"
+        },
+        "url": "{{baseUrl}}/api/products/{{productId}}/"
+      }
+    },
+    {
+      "name": "Update stock (PATCH)",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"stock\": 5\n}"
+        },
+        "url": "{{baseUrl}}/api/products/{{productId}}/"
+      }
+    },
+    {
+      "name": "Delete product",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "{{baseUrl}}/api/products/{{productId}}/"
+      }
+    }
+  ]
+}
