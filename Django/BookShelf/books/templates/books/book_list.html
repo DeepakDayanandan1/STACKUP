@@ -4,6 +4,10 @@
 
 {% block content %}
     <h1>All Books ({{ books|length }})</h1>
+    <form method="get" class="book-filter">
+        <input class="book-filter-input" type="text" name="q" placeholder="Search books">
+        <button class="book-filter-button" type="submit">Search</button>
+    </form>
     <ul>
         {% for book in books %}
         <li class="card">

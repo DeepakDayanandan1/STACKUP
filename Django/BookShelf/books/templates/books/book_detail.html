@@ -4,6 +4,7 @@
     <h1>{{ book.title|upper }}</h1>
     <p>Author: {{ book.author }}</p>
     <p>Year: {{ book.year }}</p>
+    <p>Category: {{ book.category.name|default:"No category" }}</p>
     {% if book.year < 1970 %}
         <p><b>This is a classic!</b></p>
     {% endif %}

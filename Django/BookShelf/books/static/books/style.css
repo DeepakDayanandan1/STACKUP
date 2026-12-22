@@ -26,6 +26,39 @@ nav a {
 h1 { 
     color: #0C4B33; 
 }
+footer {  
+    text-align: center; 
+    color: #0C4B33;
+}
+.book-filter {
+    display: flex;
+    gap: 8px;
+    margin: 16px 0;
+}
+.book-filter-input {
+    max-width: 320px;
+    padding: 10px 12px;
+    border: 1px solid #bbb;
+    border-radius: 6px;
+    font: inherit;
+}
+.book-filter-input:focus {
+    border-color: #0C4B33;
+    outline: 2px solid #0C4B33;
+    outline-offset: 1px;
+}
+.book-filter-button {
+    padding: 10px 16px;
+    border: 0;
+    border-radius: 6px;
+    background: #0C4B33;
+    color: white;
+    font: inherit;
+    cursor: pointer;
+}
+.book-filter-button:hover {
+    background: #083d29;
+}
 .card {
     background: white;
     border: 1px solid #ddd;
