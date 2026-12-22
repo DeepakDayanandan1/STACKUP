@@ -8,4 +8,5 @@ urlpatterns = [
     path('homepage/',views.homepage),
     path('about/',views.about),
     path('api/', include('products.urls')),
+    path('users/', include('users.urls')),
 ]

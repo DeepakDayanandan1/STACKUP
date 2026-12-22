@@ -1,0 +1,17 @@
+{% extends "books/base.html" %}
+
+{% block title %}All Books{% endblock %}
+
+{% block content %}
+    <h1>All Books ({{ books|length }})</h1>
+    <ul>
+        {% for book in books %}
+        <li class="card">
+            <a href="{% url 'book_detail' book.id %}">{{ book.title }}</a>
+            by {{ book.author }}
+        </li>
+        {% empty %}
+            <li>No books yet.</li>
+        {% endfor %}
+    </ul>
+{% endblock %}

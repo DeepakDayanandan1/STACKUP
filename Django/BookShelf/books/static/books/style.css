@@ -1,0 +1,38 @@
+body { 
+    font-family: Arial, sans-serif; 
+    margin: 40px; 
+    background: #fafafa; 
+}
+nav { 
+    background: #0C4B33; 
+    padding: 12px; 
+    border-radius: 6px; 
+    display: flex;
+    align-items: center;
+    justify-content: left;
+}
+.nav-logo {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+nav a { 
+    color: white; 
+    text-decoration: none; 
+    margin-right: 15px; 
+    margin-left: 15px; 
+}
+h1 { 
+    color: #0C4B33; 
+}
+.card {
+    background: white;
+    border: 1px solid #ddd;
+    padding: 16px;
+    margin-bottom: 12px;
+}
+.card a { 
+    color: #0C4B33; 
+    text-decoration: none; 
+}

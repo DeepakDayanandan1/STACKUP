@@ -1,0 +1,20 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{% block title %}BookShelf{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'books/style.css' %}">
+</head>
+
+<body>
+    <nav>
+        <img class="nav-logo" src="{% static 'books/book-icon.jpg' %}" alt="BookShelf logo">
+        <a href="{% url 'book_list' %}">All books</a> |
+        <a href="{% url 'about' %}">About</a>
+    </nav>
+    <hr>
+    {% block content %}{% endblock %}
+    <hr>
+    <footer>BookShelf 2026</footer>
+</body>
+</html>

@@ -1,6 +1,7 @@
 # Product API routes
 
-Base URL: `http://127.0.0.1:8000/api`
+Product API base URL: `http://127.0.0.1:8000/api`
+Users API base URL: `http://127.0.0.1:8000`
 
 All write operations require `Content-Type: application/json`. Product responses use a JSON object; prices are returned as decimal strings to preserve precision.
 
@@ -87,3 +88,38 @@ Single product responses wrap the product object in `product`. Invalid inputs re
 ## Seed data
 
 Run `python manage.py migrate` and then `python manage.py seed_products` from the directory containing `manage.py` to prepare sample products. The seed command inserts or refreshes five sample products and does not delete products created through the API.
+
+## Users API
+
+These routes are enabled only while `DEBUG=True`. They expose non-superuser profiles; passwords and superuser records are never returned.
+
+| Method | Route | Description | Success |
+| --- | --- | --- | --- |
+| `GET` | `/users/` | List non-superuser accounts | `200 OK` |
+| `POST` | `/users/` | Create a regular user account | `201 Created` |
+| `GET` | `/users/{id}/` | Read one non-superuser account | `200 OK` |
+
+Create requests require JSON with `username` and `password`; `email`, `first_name`, and `last_name` are optional. Django validates the username and password, and duplicate usernames or invalid values return `400`. A successful create response uses `{"user": {...}}`.
+
+List responses use `{"users": [...]}`; detail and create responses use `{"user": {...}}`. Each user includes `id`, `username`, `email`, `first_name`, `last_name`, `is_active`, and `date_joined`. Passwords are never returned. Unknown IDs return `404`.
+
+Example create request:
+
+```http
+POST /users/
+Content-Type: application/json
+```
+
+```json
+{
+  "username": "postman_demo",
+  "email": "postman.demo@example.test",
+  "first_name": "Postman",
+  "last_name": "Demo",
+  "password": "LocalDemoPass123!"
+}
+```
+
+The create endpoint is unauthenticated for local Postman testing only. Do not expose it publicly without adding authentication and authorization.
+
+Run `python manage.py seed_users` to create or refresh the three local sample accounts. Their shared test password is `LocalDemoPass123!`; the database stores a hash, and the API never returns it. This password is for local testing only.
