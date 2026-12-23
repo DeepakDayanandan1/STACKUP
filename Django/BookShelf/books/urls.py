@@ -6,4 +6,5 @@ urlpatterns = [
     path("<int:book_id>/", views.book_detail, name="book_detail"),
     path("about/", views.about, name="about"),
     path("available/", views.available_books, name="available_books"),
+    path("contact/", views.contact, name="contact"),
 ]

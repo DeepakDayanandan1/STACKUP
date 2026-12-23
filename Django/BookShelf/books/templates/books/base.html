@@ -10,7 +10,8 @@
     <nav>
         <img class="nav-logo" src="{% static 'books/book-icon.jpg' %}" alt="BookShelf logo">
         <a href="{% url 'book_list' %}">All books</a> |
-        <a href="{% url 'about' %}">About</a>
+        <a href="{% url 'about' %}">About</a> |
+        <a href="{% url 'contact' %}">Contact</a>
     </nav>
     <hr>
     {% block content %}{% endblock %}
