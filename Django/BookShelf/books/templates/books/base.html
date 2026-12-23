@@ -3,7 +3,7 @@
 <html>
 <head>
     <title>{% block title %}BookShelf{% endblock %}</title>
-    <link rel="stylesheet" href="{% static 'books/style.css' %}">
+    <link rel="stylesheet" href="{% static 'books/style.css' %}?v=5">
 </head>
 
 <body>
@@ -11,6 +11,7 @@
         <img class="nav-logo" src="{% static 'books/book-icon.jpg' %}" alt="BookShelf logo">
         <a href="{% url 'book_list' %}">All books</a> |
         <a href="{% url 'about' %}">About</a> |
+        <a href="{% url 'book_create' %}">Add Book</a> |
         <a href="{% url 'contact' %}">Contact</a>
     </nav>
     <hr>

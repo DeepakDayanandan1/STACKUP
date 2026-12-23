@@ -69,3 +69,100 @@ footer {
     color: #0C4B33; 
     text-decoration: none; 
 }
+.site-form {
+    max-width: 640px;
+    margin: 20px 0;
+    padding: 24px;
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+.form-columns {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr);
+    gap: 24px;
+    align-items: start;
+}
+.form-columns .site-form {
+    max-width: none;
+}
+.form-column h2 {
+    color: #0C4B33;
+}
+.site-form p {
+    margin: 0 0 18px;
+}
+.site-form label {
+    display: block;
+    margin-bottom: 6px;
+    color: #333;
+    font-weight: 600;
+}
+.site-form input:not([type="checkbox"]),
+.site-form select,
+.site-form textarea {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #bbb;
+    border-radius: 6px;
+    font: inherit;
+}
+.site-form textarea {
+    min-height: 140px;
+    resize: vertical;
+}
+.site-form input:focus,
+.site-form select:focus,
+.site-form textarea:focus {
+    border-color: #0C4B33;
+    outline: 2px solid #0C4B33;
+    outline-offset: 1px;
+}
+.site-form input[type="checkbox"] {
+    accent-color: #0C4B33;
+}
+.site-form select {
+    padding-right: 40px;
+    appearance: none;
+    background-color: white;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%230C4B33' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m3 6 5 5 5-5'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    background-size: 16px;
+}
+.site-form select option {
+    background-color: white;
+    color: #333;
+}
+.site-form select option:checked {
+    background-color: #0C4B33;
+    color: white;
+}
+.form-button {
+    padding: 10px 16px;
+    border: 0;
+    border-radius: 6px;
+    background: #0C4B33;
+    color: white;
+    font: inherit;
+    cursor: pointer;
+}
+.form-button:hover {
+    background: #083d29;
+}
+.form-cancel {
+    display: inline-block;
+    color: #0C4B33;
+    font-weight: 600;
+    text-decoration: none;
+}
+.form-cancel:hover {
+    text-decoration: underline;
+}
+@media (max-width: 760px) {
+    .form-columns {
+        grid-template-columns: 1fr;
+    }
+}

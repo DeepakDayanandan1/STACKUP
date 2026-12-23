@@ -1,0 +1,35 @@
+{% extends "books/base.html" %}
+
+{% block content %}
+    <h1>{{ heading }}</h1>
+    {% if category_form %}
+        <div class="form-columns">
+            <section class="form-column">
+                <h2>Book details</h2>
+                <form method="post" class="site-form">
+                    {% csrf_token %}
+                    <input type="hidden" name="form_type" value="book">
+                    {{ form.as_p }}
+                    <button class="form-button" type="submit">Save Book</button>
+                </form>
+                <a class="form-cancel" href="{% url 'book_list' %}">Cancel</a>
+            </section>
+            <section class="form-column">
+                <h2>Add a category</h2>
+                <form method="post" class="site-form">
+                    {% csrf_token %}
+                    <input type="hidden" name="form_type" value="category">
+                    {{ category_form.as_p }}
+                    <button class="form-button" type="submit">Add Category</button>
+                </form>
+            </section>
+        </div>
+    {% else %}
+        <form method="post" class="site-form">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button class="form-button" type="submit">Save</button>
+        </form>
+        <a class="form-cancel" href="{% url 'book_list' %}">Cancel</a>
+    {% endif %}
+{% endblock %}

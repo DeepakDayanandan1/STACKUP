@@ -7,4 +7,5 @@ urlpatterns = [
     path("about/", views.about, name="about"),
     path("available/", views.available_books, name="available_books"),
     path("contact/", views.contact, name="contact"),
+    path("add/", views.book_create, name="book_create"),
 ]

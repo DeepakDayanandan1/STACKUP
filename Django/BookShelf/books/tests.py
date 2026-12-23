@@ -1,7 +1,7 @@
 from django.test import TestCase
 from django.urls import reverse
 
-from .models import Book
+from .models import Book, Category
 
 
 class BookViewsTests(TestCase):
@@ -41,3 +41,34 @@ class BookViewsTests(TestCase):
         response = self.client.get(reverse("book_detail", args=[999]))
 
         self.assertEqual(response.status_code, 404)
+
+    def test_book_create_can_add_category_without_book_data(self):
+        book_count = Book.objects.count()
+        response = self.client.post(
+            reverse("book_create"),
+            {
+                "form_type": "category",
+                "name": "Science Fiction",
+            },
+        )
+
+        self.assertRedirects(response, reverse("book_create"))
+        self.assertTrue(Category.objects.filter(name="Science Fiction").exists())
+        self.assertEqual(Book.objects.count(), book_count)
+
+    def test_book_create_can_save_book_without_category_form_data(self):
+        response = self.client.post(
+            reverse("book_create"),
+            {
+                "form_type": "book",
+                "title": "Independent Book",
+                "author": "A. Writer",
+                "year": "2025",
+                "description": "A new book",
+                "available": "on",
+                "category": "",
+            },
+        )
+
+        self.assertEqual(response.status_code, 302)
+        self.assertTrue(Book.objects.filter(title="Independent Book").exists())
